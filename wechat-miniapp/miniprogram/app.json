@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "pages/member/index",
+    "pages/shop/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black"
+  }
+}

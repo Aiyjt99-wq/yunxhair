@@ -1,0 +1,50 @@
+<view class="app">
+ <view class="header" style="padding-top:{{safe}}px">
+  <view class="glass u {{drag=='u'?'held':''}}">
+ <view class="track" id="u" data-k="u" bindtouchstart="start" catchtouchmove="move" bindtouchend="end" bindtouchcancel="abort">
+  <view class="lens" style="width:{{100/upper.length}}%;transform:translate3d({{ux}}%,0,0)"></view>
+  <view wx:for="{{upper}}" wx:key="*this" class="tab {{u==index?'on':''}}">
+   <text>{{item}}</text>
+  </view>
+ </view>
+</view>
+ </view>
+ <scroll-view scroll-y="{{true}}" class="feed" scroll-top="{{scroll}}" bindscroll="scrolled">
+  <view class="pagebody" style="padding-top:{{safe+66}}px">
+   <view class="brandline"><view class="brand">Muse.</view><view class="store">慕丝理发室</view></view>
+   <view wx:if="{{status}}" class="summary">{{status}}</view>
+   <view wx:if="{{!card}}" class="summary" data-cmd="refresh" bindtap="act">重新读取</view>
+   <view wx:if="{{card}}">
+    <view wx:if="{{!tab}}" class="card">
+     <image class="wave" mode="scaleToFill" src="{{silk}}"/>
+     <view class="line"><text class="tiny">MUSE　/　HAIR CLUB</text><text class="vip">理发次卡</text></view>
+     <view class="balance">剩余次数</view>
+     <view class="amount">{{card.left}}<text class="cents">　次</text></view>
+     <view class="line number"><text>会员号　{{card.code}}</text><text>✳</text></view>
+    </view>
+    <view wx:if="{{tab}}" class="title">变动明细</view>
+    <view wx:if="{{tab}}" class="line number">会员号 {{card.code}}　·　剩余 {{card.left}} 次</view>
+    <view>
+     <view class="line heading"><text>{{top?upper[top]+'记录':(tab?'最近 30 条':'最近变动')}}</text><text bindtap="act" data-cmd="{{tab?'refresh':'history'}}" class="link">{{tab?'刷新':'全部 ›'}}</text></view>
+     <view wx:if="{{!records.length}}" class="summary">暂无变动</view>
+     <view wx:for="{{records}}" wx:key="at">
+      <view wx:if="{{tab || 2>index}}" class="row">
+       <view class="info"><view class="name">{{item.delta>0?'充次':'理发扣次'}}</view><view class="sub">{{item.date}}</view></view>
+       <view class="right"><view class="name">{{item.delta>0?'+':''}}{{item.delta}} 次</view><view class="sub">余 {{item.left}} 次</view></view>
+      </view>
+     </view>
+    </view>
+    <view wx:if="{{!tab}}" class="summary" data-cmd="refresh" bindtap="act">↻　刷新次数</view>
+   </view>
+   
+  </view>
+ </scroll-view>
+ <view class="glass b {{drag=='b'?'held':''}}">
+ <view class="track" id="b" data-k="b" bindtouchstart="start" catchtouchmove="move" bindtouchend="end" bindtouchcancel="abort">
+  <view class="lens" style="width:{{100/lower.length}}%;transform:translate3d({{bx}}%,0,0)"></view>
+  <view wx:for="{{lower}}" wx:key="*this" class="tab {{b==index?'on':''}}">
+   <image class="navicon" src="{{icons[index*2]}}"/><text>{{item}}</text>
+  </view>
+ </view>
+</view>
+</view>

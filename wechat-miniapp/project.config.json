@@ -1,0 +1,11 @@
+{
+  "appid": "touristappid",
+  "projectname": "MuseSalon",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "postcss": true
+  },
+  "cloudfunctionRoot": "cloudfunctions/",
+  "miniprogramRoot": "miniprogram/"
+}
